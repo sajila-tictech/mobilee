@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "919995146157";
+const WHATSAPP_NUMBER = "919995715997";
 const catalog = {
   1:{name:"Galaxy Smartphone 128GB",price:749,image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=300"},
   2:{name:"Wireless Earbuds Pro",price:99,image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=300"},
@@ -7,14 +7,23 @@ const catalog = {
   5:{name:"Premium Smartphone 256GB",price:2499,image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300"},
   6:{name:"Studio Wireless Headset",price:329,image:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=300"},
   7:{name:"Portable Bluetooth Speaker",price:189,image:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=300"},
-  8:{name:"Fast Charge Power Bank",price:119,image:"https://images.unsplash.com/photo-1580910051074-3eb694886505?w=300"}
+  8:{name:"Fast Charge Power Bank",price:119,image:"https://images.unsplash.com/photo-1580910051074-3eb694886505?w=300"},
+  9:{name:"Air Fryer 5.5L",price:299,image:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=300"},
+  10:{name:"Perfume 100ml",price:129,image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=300"},
+  11:{name:"Men's Sneakers",price:149,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300"}
 };
+function getWishlist(){try{return JSON.parse(localStorage.getItem("mobileeWishlist")||"[]")}catch(e){return []}}
+function saveWishlist(list){localStorage.setItem("mobileeWishlist",JSON.stringify(list));syncWishlistUI()}
+function syncWishlistUI(){const list=getWishlist();document.querySelectorAll("#wishlist-count").forEach(el=>el.textContent=list.length);document.querySelectorAll(".wishlist-btn").forEach(btn=>{const on=list.includes(String(btn.dataset.id));btn.classList.toggle("active",on);btn.textContent=on?"♥":"♡";btn.setAttribute("aria-pressed",on?"true":"false")})}
+function toggleWishlist(id){const key=String(id);const list=getWishlist();const idx=list.indexOf(key);if(idx>=0)list.splice(idx,1);else list.push(key);saveWishlist(list);renderWishlist()}
 function getCart(){try{return JSON.parse(localStorage.getItem("mobileeCart")||"{}")}catch(e){return {}}}
 function saveCart(cart){localStorage.setItem("mobileeCart",JSON.stringify(cart));updateCount()}
 function updateCount(){const cart=getCart();const count=Object.values(cart).reduce((a,b)=>a+b,0);document.querySelectorAll("#cart-count").forEach(el=>el.textContent=count)}
 function addToCart(id,qty=1){const cart=getCart();cart[id]=(cart[id]||0)+qty;saveCart(cart);alert("Added to cart!")}
 document.addEventListener("DOMContentLoaded",()=>{
  updateCount();
+ syncWishlistUI();
+ document.querySelectorAll(".wishlist-btn").forEach(btn=>btn.addEventListener("click",()=>toggleWishlist(btn.dataset.id)));
  document.querySelectorAll(".add-cart").forEach(btn=>btn.addEventListener("click",()=>addToCart(btn.dataset.id,Number(document.getElementById("quantity")?.textContent||1))));
  const params=new URLSearchParams(location.search);const wanted=params.get("category");const query=(params.get("q")||"").toLowerCase();
  const radios=document.querySelectorAll('input[name="category"]');
@@ -27,6 +36,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.querySelectorAll(".swatch").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".swatch").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")}));
  renderCart();
  renderCheckout();
+ renderWishlist();
 });
 function renderCart(){const target=document.getElementById("cart-content");if(!target)return;const cart=getCart();const ids=Object.keys(cart);if(!ids.length){target.innerHTML='<div class="empty-cart"><h2>Your cart is empty</h2><p>Looks like you have not added anything yet.</p><a class="btn btn-primary" href="products.html">Start Shopping</a></div>';return}let total=0;let rows=ids.map(id=>{const p=catalog[id];if(!p)return "";const subtotal=p.price*cart[id];total+=subtotal;return `<div class="cart-row"><img src="${p.image}" alt=""><div><h3>${p.name}</h3><p>QAR ${p.price.toLocaleString()} × ${cart[id]}</p><button onclick="changeCart('${id}',-1)">Remove one</button></div><b>QAR ${subtotal.toLocaleString()}</b></div>`}).join("");target.innerHTML=`<div class="cart-list">${rows}<p><a href="products.html">← Continue shopping</a></p></div><aside class="cart-summary"><h3>Order Summary</h3><p>Subtotal <b style="float:right">QAR ${total.toLocaleString()}</b></p><p>Delivery <b style="float:right">Calculated at checkout</b></p><hr><p>Total</p><div class="total">QAR ${total.toLocaleString()}</div><a class="btn btn-primary" style="width:100%;margin-top:15px" href="checkout.html">Proceed to Checkout</a></aside>`}
 function changeCart(id,delta){const cart=getCart();cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];saveCart(cart);renderCart()}
@@ -162,4 +172,19 @@ function renderCheckout(){
         </div>
       </div>`;
   });
+}
+
+function renderWishlist(){
+  const target=document.getElementById("wishlist-content");
+  if(!target)return;
+  const list=getWishlist().filter(id=>catalog[id]);
+  if(!list.length){
+    target.innerHTML='<div class="empty-cart"><h2>Your wishlist is empty</h2><p>Tap the ♡ icon on any product to save it here.</p><a class="btn btn-primary" href="products.html">Explore Products</a></div>';
+    return;
+  }
+  const cards=list.map(id=>{
+    const p=catalog[id];
+    return `<article class="product-card"><a href="product-details.html?id=${id}"><img src="${p.image}" alt="${p.name}"></a><div class="product-info"><h3>${p.name}</h3><strong class="price">QAR ${p.price.toLocaleString()}</strong><div class="card-actions"><button class="add-cart" onclick="addToCart('${id}',1)">＋ Add to Cart</button><button class="wishlist-btn active" onclick="toggleWishlist('${id}')" type="button" aria-label="Remove from wishlist">♥</button></div></div></article>`;
+  }).join("");
+  target.innerHTML=`<div class="product-grid" style="margin:0">${cards}</div>`;
 }
