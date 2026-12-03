@@ -93,7 +93,7 @@
 .hero-dots{position:absolute;bottom:14px;left:36%;z-index:3;display:flex;gap:6px}
 .hero-dots i{width:7px;height:7px;border-radius:99px;background:#ffffff66;display:block}
 .hero-dots i.active{width:18px;background:#ffdf36}
-.home-cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.home-cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:14px 0 16px}
 .home-cat-card{background:#fff;border:1px solid #ece8f3;border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;text-align:center;transition:.18s}
 .home-cat-card:hover{transform:translateY(-3px);box-shadow:0 6px 18px #33007514;border-color:#d7c7f2}
 .cat-thumb{width:54px;height:54px;border-radius:10px;background:#f8f6fb;display:grid;place-items:center;overflow:hidden;padding:4px}
@@ -127,7 +127,7 @@
 .deal-price del{font-size:10px;color:#9a93a6}
 .icon-cart-btn{width:32px;height:32px;border:0;border-radius:8px;background:#4a0b91;color:#fff;font-size:14px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
 .icon-cart-btn:hover{background:#6d19c2}
-.home-promos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.home-promos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .hpromo{position:relative;height:132px;border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;transition:.18s}
 .hpromo:hover{transform:translateY(-2px);box-shadow:0 8px 20px #00000018}
 .hpromo-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:5px;max-width:62%}

@@ -8,9 +8,8 @@ const catalog = {
   6:{name:"Studio Wireless Headset",price:329,image:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=300"},
   7:{name:"Portable Bluetooth Speaker",price:189,image:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=300"},
   8:{name:"Fast Charge Power Bank",price:119,image:"https://images.unsplash.com/photo-1580910051074-3eb694886505?w=300"},
-  9:{name:"Air Fryer 5.5L",price:299,image:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=300"},
-  10:{name:"Perfume 100ml",price:129,image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=300"},
-  11:{name:"Men's Sneakers",price:149,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300"}
+  9:{name:"Screen Replacement Service",price:199,image:"https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=300"},
+  10:{name:"Battery Replacement Service",price:129,image:"https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?w=300"}
 };
 function getWishlist(){try{return JSON.parse(localStorage.getItem("mobileeWishlist")||"[]")}catch(e){return []}}
 function saveWishlist(list){localStorage.setItem("mobileeWishlist",JSON.stringify(list));syncWishlistUI()}
