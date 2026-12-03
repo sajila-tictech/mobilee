@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Mobilee Qatar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="top-strip"><span>🚚 Fast Delivery Across Qatar</span><i></i><span>✓ 100% Genuine Products</span><i></i><span>↔ Easy Returns & Exchange</span><b>★ Qatar's Trusted Online Shopping Destination</b></div>
+  <header class="main-header">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span><strong>Mobilee</strong><small>Shop Everything in Qatar</small></span></a>
+    <div class="deliver">📍 <span><small>Deliver to</small><strong>Qatar⌄</strong></span></div>
+    <form class="search" action="products.html"><input name="q" placeholder="Search for mobiles, accessories and electronics..."><button>⌕</button></form>
+    <a class="header-link" href="#">♙ <span>My Account</span></a><a class="header-link" href="#">♡ <span>Wishlist</span></a>
+    <a class="header-link cart-link" href="cart.html">🛒 <span>Cart <em id="cart-count">0</em></span></a>
+  </header>
+  <nav class="nav-bar"><a class="all-cats" href="products.html">☰ &nbsp; All Categories⌄</a><a href="products.html?category=Mobiles">▣ &nbsp; Mobiles</a><a href="products.html?category=Accessories">♧ &nbsp; Accessories</a><a href="products.html?category=Electronics">▤ &nbsp; Electronics</a><a href="products.html?category=Audio">♫ &nbsp; Audio</a><a href="products.html?category=Wearables">◷ &nbsp; Wearables</a><a href="products.html">⋮ &nbsp; More</a></nav>
+  <main class="page-wrap">
+    <div class="breadcrumbs"><a href="index.html">Home</a>　›　 Contact Us</div>
+    <div class="listing-title">
+      <div>
+        <p class="eyebrow">WE'RE HERE TO HELP</p>
+        <h1>Contact Mobilee Qatar</h1>
+        <p>Questions about orders, delivery across Qatar, or product availability? Send us a message.</p>
+      </div>
+    </div>
+    <section class="contact-layout">
+      <div class="contact-card">
+        <h2>Send Us a Message</h2>
+        <form id="contact-form" class="contact-form">
+          <div class="form-row">
+            <label>Full Name
+              <input type="text" id="contact-name" required placeholder="Your full name">
+            </label>
+            <label>Email Address
+              <input type="email" id="contact-email" required placeholder="you@example.com">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Phone Number (Qatar)
+              <input type="tel" id="contact-phone" placeholder="+974 5000 0000">
+            </label>
+            <label>Topic
+              <select id="contact-topic">
+                <option value="Order Inquiry">Order Inquiry</option>
+                <option value="Product Question">Product Question</option>
+                <option value="Delivery & Returns">Delivery & Returns</option>
+                <option value="Warranty & Support">Warranty & Support</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+          <label>Message
+            <textarea id="contact-message" rows="5" required placeholder="Tell us how we can help you..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Send Message →</button>
+          <p id="contact-status" class="form-status" hidden></p>
+        </form>
+      </div>
+      <aside class="contact-side">
+        <div class="contact-card">
+          <h2>Customer Care</h2>
+          <div class="contact-info-list">
+            <div class="contact-info-item"><span>📍</span><div><b>Location</b><small>Doha, State of Qatar</small></div></div>
+            <div class="contact-info-item"><span>📞</span><div><b>Phone Support</b><small>+974 4400 0000 (Demo)</small></div></div>
+            <div class="contact-info-item"><span>✉️</span><div><b>Email</b><small>support@mobileeqatar.example</small></div></div>
+            <div class="contact-info-item"><span>🕒</span><div><b>Working Hours</b><small>Sat – Thu: 9:00 AM – 10:00 PM</small></div></div>
+          </div>
+        </div>
+        <a class="whatsapp-box" href="https://wa.me/" target="_blank">🟢 <span><b>Chat on WhatsApp</b><small>Get quick support for orders & delivery</small></span> ›</a>
+        <div class="service-box">🚚 &nbsp; Same-day & next-day delivery in Doha <b>›</b></div>
+        <div class="service-box">↔ &nbsp; 7 Days Easy Return & Exchange <b>›</b></div>
+      </aside>
+    </section>
+  </main>
+  <footer>
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">M</span><span><strong>Mobilee</strong><small>Shop Everything in Qatar</small></span></a>
+    <div><b>Shop By</b><a href="products.html">All Products</a><a href="products.html?category=Mobiles">Mobiles</a><a href="products.html?category=Accessories">Accessories</a><a href="products.html?category=Electronics">Electronics</a></div>
+    <div><b>Customer Care</b><a href="#">Help Centre</a><a href="#">Track Your Order</a><a href="#">Returns & Refunds</a><a href="contact_us.html">Contact Us</a></div>
+    <div><b>About Mobilee</b><a href="#">Our Story</a><a href="#">Terms & Conditions</a><a href="#">Privacy Policy</a></div>
+    <div><b>Stay Connected</b><p>Facebook&nbsp; Instagram&nbsp; YouTube</p><small>© 2026 Mobilee Qatar. Demo website.</small></div>
+  </footer>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById("contact-form")?.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("contact-name").value.trim();
+      const status = document.getElementById("contact-status");
+      status.textContent = `Thank you${name ? ", " + name : ""}! Your message has been received (demo form).`;
+      status.hidden = false;
+      this.reset();
+    });
+  </script>
+</body>
+</html>
