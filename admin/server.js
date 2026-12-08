@@ -12,6 +12,8 @@ const Category = require('./classes/Category');
 const Product = require('./classes/Product');
 const Order = require('./classes/Order');
 const ContactMessage = require('./classes/ContactMessage');
+const SalesReport = require('./classes/SalesReport');
+const Mailer = require('./classes/Mailer');
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
@@ -22,6 +24,8 @@ const categoryModel = new Category(db);
 const productModel = new Product(db);
 const orderModel = new Order(db);
 const contactModel = new ContactMessage(db);
+const salesReportModel = new SalesReport(db);
+const mailer = new Mailer();
 
 app.use(cors({
   origin: process.env.FRONTEND_ORIGIN || 'http://localhost:3000',
@@ -137,7 +141,17 @@ app.post('/api/public/contact', async (req, res) => {
       return res.status(400).json({ error: 'Name, email, and message are required.' });
     }
     const created = await contactModel.create({ name, email, phone, topic, message });
-    res.status(201).json(created);
+    let mailResult = { sent: false };
+    try {
+      mailResult = await mailer.sendContactAutoReply({
+        name,
+        email,
+        topic: topic || 'General Inquiry'
+      });
+    } catch (mailErr) {
+      mailResult = { sent: false, reason: mailErr.message };
+    }
+    res.status(201).json({ ...created, emailSent: mailResult.sent });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -176,7 +190,11 @@ app.get('/api/admin/me', requireAdmin, async (req, res) => {
 
 // ---------------- ADMIN MODULES ----------------
 app.get('/api/admin/categories', requireAdmin, async (req, res) => {
-  const result = await categoryModel.paginate(false, req.query.page, req.query.limit || 5);
+  const result = await categoryModel.paginate(
+    { q: req.query.q || '' },
+    req.query.page,
+    req.query.limit || 5
+  );
   res.json(result);
 });
 
@@ -200,7 +218,14 @@ app.delete('/api/admin/categories/:id', requireAdmin, async (req, res) => {
 });
 
 app.get('/api/admin/products', requireAdmin, async (req, res) => {
-  const result = await productModel.paginate({}, req.query.page, req.query.limit || 5);
+  const result = await productModel.paginate(
+    {
+      q: req.query.q || '',
+      category_id: req.query.category_id || ''
+    },
+    req.query.page,
+    req.query.limit || 5
+  );
   res.json(result);
 });
 
@@ -224,7 +249,15 @@ app.delete('/api/admin/products/:id', requireAdmin, async (req, res) => {
 });
 
 app.get('/api/admin/orders', requireAdmin, async (req, res) => {
-  const result = await orderModel.paginate(req.query.status || '', req.query.page, req.query.limit || 5);
+  const result = await orderModel.paginate(
+    {
+      status: req.query.status || '',
+      fromDate: req.query.fromDate || '',
+      toDate: req.query.toDate || ''
+    },
+    req.query.page,
+    req.query.limit || 5
+  );
   res.json(result);
 });
 
@@ -257,6 +290,46 @@ app.put('/api/admin/messages/:id', requireAdmin, async (req, res) => {
 app.delete('/api/admin/messages/:id', requireAdmin, async (req, res) => {
   const deleted = await contactModel.remove(Number(req.params.id));
   res.json(deleted);
+});
+
+app.post('/api/admin/messages/:id/reply', requireAdmin, async (req, res) => {
+  try {
+    const msg = await contactModel.getById(Number(req.params.id));
+    if (!msg) return res.status(404).json({ error: 'Message not found' });
+
+    const { subject, replyMessage } = req.body;
+    if (!replyMessage || !String(replyMessage).trim()) {
+      return res.status(400).json({ error: 'Reply message is required.' });
+    }
+
+    const mailResult = await mailer.sendContactReply({
+      to: msg.email,
+      name: msg.name,
+      subject: subject || `Re: ${msg.topic} - Mobilee Qatar`,
+      replyMessage: String(replyMessage).trim(),
+      originalMessage: msg.message
+    });
+
+    const updated = await contactModel.saveReply(msg.id, String(replyMessage).trim());
+    res.json({
+      message: updated,
+      emailSent: mailResult.sent,
+      reason: mailResult.reason || null
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get('/api/admin/sales-report', requireAdmin, async (req, res) => {
+  const report = await salesReportModel.getReport({
+    year: req.query.year || '',
+    month: req.query.month || '',
+    status: req.query.status || '',
+    page: req.query.page || 1,
+    limit: req.query.limit || 5
+  });
+  res.json(report);
 });
 
 app.listen(PORT, () => {

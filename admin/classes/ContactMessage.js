@@ -8,13 +8,13 @@ class ContactMessage {
   }
 
   async list(status = '') {
-    const fields = ['id', 'name', 'email', 'phone', 'topic', 'message', 'status', 'created_at'];
+    const fields = ['id', 'name', 'email', 'phone', 'topic', 'message', 'status', 'admin_reply', 'replied_at', 'created_at'];
     const conditions = status ? [['status', status]] : [];
     return this.db.get_all(this.table, fields, conditions, { orderBy: 'id', direction: 'DESC' });
   }
 
   async paginate(status = '', page = 1, limit = 5) {
-    const fields = ['id', 'name', 'email', 'phone', 'topic', 'message', 'status', 'created_at'];
+    const fields = ['id', 'name', 'email', 'phone', 'topic', 'message', 'status', 'admin_reply', 'replied_at', 'created_at'];
     const conditions = status ? [['status', status]] : [];
     return this.db.paginate(this.table, fields, conditions, {
       page,
@@ -25,7 +25,7 @@ class ContactMessage {
   }
 
   async getById(id) {
-    return this.db.get_row_by_id(this.table, id, ['id', 'name', 'email', 'phone', 'topic', 'message', 'status', 'created_at']);
+    return this.db.get_row_by_id(this.table, id, ['id', 'name', 'email', 'phone', 'topic', 'message', 'status', 'admin_reply', 'replied_at', 'created_at']);
   }
 
   async create(data) {
@@ -43,6 +43,19 @@ class ContactMessage {
     const rows = await this.db.update(
       this.table,
       [['status', status]],
+      [['id', id]]
+    );
+    return rows[0] || null;
+  }
+
+  async saveReply(id, replyText) {
+    const rows = await this.db.update(
+      this.table,
+      [
+        ['admin_reply', replyText],
+        ['replied_at', new Date()],
+        ['status', 'replied']
+      ],
       [['id', id]]
     );
     return rows[0] || null;

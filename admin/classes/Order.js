@@ -17,13 +17,29 @@ class Order {
     return this.db.get_all(this.table, fields, conditions, { orderBy: 'id', direction: 'DESC' });
   }
 
-  async paginate(status = '', page = 1, limit = 5) {
+  async paginate(filters = {}, page = 1, limit = 5) {
     const fields = [
       'id', 'order_number', 'customer_name', 'phone', 'email',
       'area', 'address', 'notes', 'delivery_method', 'delivery_fee',
       'payment_method', 'items', 'subtotal', 'total', 'status', 'created_at'
     ];
-    const conditions = status ? [['status', status]] : [];
+    const conditions = [];
+    if (typeof filters === 'string') {
+      if (filters) conditions.push(['status', filters]);
+    } else if (filters && typeof filters === 'object') {
+      if (filters.status) conditions.push(['status', filters.status]);
+      if (filters.fromDate) {
+        const start = new Date(`${filters.fromDate}T00:00:00`);
+        if (!Number.isNaN(start.getTime())) conditions.push(['created_at', '>=', start]);
+      }
+      if (filters.toDate) {
+        const end = new Date(`${filters.toDate}T00:00:00`);
+        if (!Number.isNaN(end.getTime())) {
+          end.setDate(end.getDate() + 1);
+          conditions.push(['created_at', '<', end]);
+        }
+      }
+    }
     return this.db.paginate(this.table, fields, conditions, {
       page,
       limit,

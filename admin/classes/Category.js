@@ -13,9 +13,15 @@ class Category {
     return this.db.get_all(this.table, fields, conditions, { orderBy: 'sort_order', direction: 'ASC' });
   }
 
-  async paginate(onlyActive = false, page = 1, limit = 5) {
+  async paginate(filters = {}, page = 1, limit = 5) {
     const fields = ['id', 'name', 'slug', 'icon', 'image_url', 'sort_order', 'is_active', 'created_at'];
-    const conditions = onlyActive ? [['is_active', true]] : [];
+    const conditions = [];
+    if (typeof filters === 'boolean') {
+      if (filters) conditions.push(['is_active', true]);
+    } else if (filters && typeof filters === 'object') {
+      if (filters.onlyActive) conditions.push(['is_active', true]);
+      if (filters.q) conditions.push(['name', 'ILIKE', `%${String(filters.q).trim()}%`]);
+    }
     return this.db.paginate(this.table, fields, conditions, {
       page,
       limit,

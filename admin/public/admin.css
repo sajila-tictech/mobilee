@@ -77,3 +77,28 @@ th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spa
 .totals-box div { display: flex; justify-content: space-between; font-size: 13px; }
 .totals-box .grand-total { padding-top: 8px; border-top: 1px solid var(--line); font-size: 16px; color: var(--pink); }
 @media (max-width: 820px) { .detail-grid { grid-template-columns: 1fr; } }
+
+.report-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.report-box { border-radius: 14px; padding: 18px 20px; color: #fff; box-shadow: 0 8px 20px #00000014; }
+.report-box.green { background: linear-gradient(135deg, #15803d, #22c55e); }
+.report-box.orange { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+.report-box.red { background: linear-gradient(135deg, #be123c, #ef4444); }
+.report-box small { display: block; font-size: 12px; font-weight: 700; opacity: .92; text-transform: uppercase; letter-spacing: .5px; }
+.report-box strong { display: block; font-size: 26px; font-weight: 900; margin: 6px 0 4px; }
+.report-box span { font-size: 12px; opacity: .9; }
+.report-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.report-filters label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: #3c344d; margin: 0; min-width: 150px; }
+.badge.orange { background: #fff4e5; color: #c2410c; }
+.badge.red { background: #ffeef2; color: #be123c; }
+@media (max-width: 820px) { .report-boxes { grid-template-columns: 1fr; } }
+
+.dash-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.dash-card { background: #faf9fc; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; transition: .15s; }
+.dash-card small { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
+.dash-card strong { display: block; font-size: 28px; color: var(--purple); margin: 6px 0 4px; }
+.dash-card span { font-size: 12px; color: var(--purple); font-weight: 600; }
+.clickable { cursor: pointer; }
+.dash-card.clickable:hover { border-color: var(--purple); transform: translateY(-2px); box-shadow: 0 6px 16px #4b0b9114; }
+.dash-section-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 10px; }
+.dash-section-head h3 { margin: 0; font-size: 16px; }
+@media (max-width: 820px) { .dash-cards { grid-template-columns: repeat(2, 1fr); } }

@@ -16,9 +16,11 @@
         </div>
       </div>
       <nav class="side-nav">
+        <a class="nav-btn" href="/#dashboard">🏠 Dashboard</a>
         <a class="nav-btn" href="/#products">📦 Products &amp; Services</a>
         <a class="nav-btn" href="/#categories">🏷️ Categories</a>
         <a class="nav-btn active" href="/#orders">🛒 Orders</a>
+        <a class="nav-btn" href="/#sales">📊 Sales Report</a>
         <a class="nav-btn" href="/#messages">✉️ Contact Messages</a>
       </nav>
       <div class="side-foot">
@@ -102,7 +104,7 @@
               <div>
                 <small>Order Status</small>
                 <select id="status-select">
-                  ${['pending', 'confirmed', 'shipped', 'delivered', 'cancelled']
+                  ${['pending', 'processing', 'confirmed', 'shipped', 'completed', 'delivered', 'cancelled']
                     .map((s) => `<option value="${s}" ${order.status === s ? 'selected' : ''}>${s}</option>`)
                     .join('')}
                 </select>

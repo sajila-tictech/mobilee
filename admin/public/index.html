@@ -16,9 +16,11 @@
         </div>
       </div>
       <nav class="side-nav">
-        <button class="nav-btn active" data-tab="products">📦 Products &amp; Services</button>
+        <button class="nav-btn active" data-tab="dashboard">🏠 Dashboard</button>
+        <button class="nav-btn" data-tab="products">📦 Products &amp; Services</button>
         <button class="nav-btn" data-tab="categories">🏷️ Categories</button>
         <button class="nav-btn" data-tab="orders">🛒 Orders</button>
+        <button class="nav-btn" data-tab="sales">📊 Sales Report</button>
         <button class="nav-btn" data-tab="messages">✉️ Contact Messages</button>
       </nav>
       <div class="side-foot">
@@ -29,11 +31,10 @@
 
     <main class="main-area">
       <header class="topbar">
-        <h1 id="page-title">Products &amp; Services</h1>
-        <button id="add-new-btn" class="btn-primary">+ Add Product</button>
+        <h1 id="page-title">Dashboard</h1>
+        <button id="add-new-btn" class="btn-primary" hidden>+ Add Product</button>
       </header>
 
-      <section class="stats-row" id="stats-row"></section>
       <section class="panel" id="tab-content"></section>
     </main>
   </div>

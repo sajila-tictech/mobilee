@@ -66,5 +66,7 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   topic VARCHAR(120) NOT NULL DEFAULT 'General Inquiry',
   message TEXT NOT NULL,
   status VARCHAR(40) NOT NULL DEFAULT 'new',
+  admin_reply TEXT DEFAULT '',
+  replied_at TIMESTAMP,
   created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
