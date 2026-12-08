@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Mobilee Qatar</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-badge">M</div>
+        <div>
+          <strong>Mobilee</strong>
+          <small>Qatar Admin</small>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-btn active" data-tab="products">📦 Products &amp; Services</button>
+        <button class="nav-btn" data-tab="categories">🏷️ Categories</button>
+        <button class="nav-btn" data-tab="orders">🛒 Orders</button>
+        <button class="nav-btn" data-tab="messages">✉️ Contact Messages</button>
+      </nav>
+      <div class="side-foot">
+        <span id="admin-email"></span>
+        <button id="logout-btn" class="btn-outline">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <h1 id="page-title">Products &amp; Services</h1>
+        <button id="add-new-btn" class="btn-primary">+ Add Product</button>
+      </header>
+
+      <section class="stats-row" id="stats-row"></section>
+      <section class="panel" id="tab-content"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title">Add Item</h2>
+        <button id="modal-close" class="icon-close">✕</button>
+      </div>
+      <form id="modal-form"></form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+-- Mobilee Qatar PostgreSQL Schema
+
+CREATE TABLE IF NOT EXISTS admins (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  role VARCHAR(40) NOT NULL DEFAULT 'admin',
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS categories (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  slug VARCHAR(100) UNIQUE NOT NULL,
+  icon VARCHAR(32) DEFAULT '📱',
+  image_url TEXT DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id SERIAL PRIMARY KEY,
+  category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL,
+  name VARCHAR(200) NOT NULL,
+  slug VARCHAR(200) UNIQUE NOT NULL,
+  subtitle VARCHAR(255) DEFAULT '',
+  description TEXT DEFAULT '',
+  price NUMERIC(10, 2) NOT NULL DEFAULT 0,
+  old_price NUMERIC(10, 2),
+  discount_percent INTEGER DEFAULT 0,
+  rating NUMERIC(3, 1) DEFAULT 4.8,
+  reviews_count INTEGER DEFAULT 0,
+  image_url TEXT NOT NULL DEFAULT '',
+  stock INTEGER NOT NULL DEFAULT 10,
+  is_flash_deal BOOLEAN NOT NULL DEFAULT FALSE,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id SERIAL PRIMARY KEY,
+  order_number VARCHAR(40) UNIQUE NOT NULL,
+  customer_name VARCHAR(160) NOT NULL,
+  phone VARCHAR(50) NOT NULL,
+  email VARCHAR(160) NOT NULL,
+  area VARCHAR(100) NOT NULL,
+  address TEXT NOT NULL,
+  notes TEXT DEFAULT '',
+  delivery_method VARCHAR(100) NOT NULL,
+  delivery_fee NUMERIC(10, 2) NOT NULL DEFAULT 0,
+  payment_method VARCHAR(80) NOT NULL,
+  items JSONB NOT NULL DEFAULT '[]'::jsonb,
+  subtotal NUMERIC(10, 2) NOT NULL DEFAULT 0,
+  total NUMERIC(10, 2) NOT NULL DEFAULT 0,
+  status VARCHAR(40) NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(160) NOT NULL,
+  email VARCHAR(160) NOT NULL,
+  phone VARCHAR(50) DEFAULT '',
+  topic VARCHAR(120) NOT NULL DEFAULT 'General Inquiry',
+  message TEXT NOT NULL,
+  status VARCHAR(40) NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);

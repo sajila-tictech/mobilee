@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login | Mobilee Qatar</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="brand-row">
+      <div class="brand-badge">M</div>
+      <div>
+        <h1>Mobilee Qatar</h1>
+        <small>Admin Panel</small>
+      </div>
+    </div>
+    <form id="login-form">
+      <label>Email Address
+        <input type="email" id="email" required placeholder="admin@mobileeqatar.com" value="admin@mobileeqatar.com">
+      </label>
+      <label>Password
+        <input type="password" id="password" required placeholder="Enter password">
+      </label>
+      <button type="submit" class="btn-primary">Sign In →</button>
+      <p id="login-error" class="error-msg" hidden></p>
+    </form>
+  </div>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-error');
+      errEl.hidden = true;
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: document.getElementById('email').value.trim(),
+          password: document.getElementById('password').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errEl.textContent = data.error || 'Login failed';
+        errEl.hidden = false;
+        return;
+      }
+      location.href = '/';
+    });
+  </script>
+</body>
+</html>

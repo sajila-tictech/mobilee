@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Details | Mobilee Qatar Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-badge">M</div>
+        <div>
+          <strong>Mobilee</strong>
+          <small>Qatar Admin</small>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <a class="nav-btn" href="/#products">📦 Products &amp; Services</a>
+        <a class="nav-btn" href="/#categories">🏷️ Categories</a>
+        <a class="nav-btn active" href="/#orders">🛒 Orders</a>
+        <a class="nav-btn" href="/#messages">✉️ Contact Messages</a>
+      </nav>
+      <div class="side-foot">
+        <span id="admin-email"></span>
+        <button id="logout-btn" class="btn-outline">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <a href="/#orders" class="back-link">← Back to Orders</a>
+          <h1 id="order-title">Order Details</h1>
+        </div>
+        <button class="btn-primary" onclick="window.print()">🖨️ Print Order</button>
+      </header>
+
+      <section id="order-detail-content" class="order-detail-wrap">
+        <div class="panel">Loading order details...</div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    async function api(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json' },
+        ...options
+      });
+      if (res.status === 401) {
+        location.href = '/login.html';
+        throw new Error('Unauthorized');
+      }
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    async function loadOrder() {
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      const wrap = document.getElementById('order-detail-content');
+
+      if (!id) {
+        wrap.innerHTML = '<div class="panel">Missing order ID. <a href="/#orders">Go back to orders</a></div>';
+        return;
+      }
+
+      const [me, order] = await Promise.all([
+        api('/api/admin/me'),
+        api(`/api/admin/orders/${encodeURIComponent(id)}`)
+      ]);
+
+      document.getElementById('admin-email').textContent = me.admin.email;
+      document.getElementById('order-title').textContent = `Order ${order.order_number}`;
+
+      const items = Array.isArray(order.items) ? order.items : [];
+      const created = order.created_at ? new Date(order.created_at).toLocaleString() : '-';
+
+      wrap.innerHTML = `
+        <div class="detail-grid">
+          <div class="panel">
+            <h3>Customer &amp; Delivery</h3>
+            <div class="kv-list">
+              <div><small>Customer Name</small><b>${order.customer_name}</b></div>
+              <div><small>Phone</small><b>${order.phone}</b></div>
+              <div><small>Email</small><b>${order.email}</b></div>
+              <div><small>City / Area</small><b>${order.area}, Qatar</b></div>
+              <div><small>Address</small><b>${order.address}</b></div>
+              <div><small>Delivery Notes</small><b>${order.notes || '—'}</b></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Order Info</h3>
+            <div class="kv-list">
+              <div><small>Order Number</small><b>${order.order_number}</b></div>
+              <div><small>Placed On</small><b>${created}</b></div>
+              <div><small>Delivery Method</small><b>${order.delivery_method}</b></div>
+              <div><small>Payment Method</small><b>${order.payment_method}</b></div>
+              <div>
+                <small>Order Status</small>
+                <select id="status-select">
+                  ${['pending', 'confirmed', 'shipped', 'delivered', 'cancelled']
+                    .map((s) => `<option value="${s}" ${order.status === s ? 'selected' : ''}>${s}</option>`)
+                    .join('')}
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:18px">
+          <h3>Order Items</h3>
+          <table>
+            <thead>
+              <tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Line Total</th></tr>
+            </thead>
+            <tbody>
+              ${items.length ? items.map((it) => `
+                <tr>
+                  <td><b>${it.name}</b></td>
+                  <td>${it.qty}</td>
+                  <td>QAR ${Number(it.price).toLocaleString()}</td>
+                  <td><b>QAR ${(Number(it.price) * Number(it.qty)).toLocaleString()}</b></td>
+                </tr>
+              `).join('') : '<tr><td colspan="4" class="empty-cell">No items recorded.</td></tr>'}
+            </tbody>
+          </table>
+          <div class="totals-box">
+            <div><span>Subtotal</span><b>QAR ${Number(order.subtotal).toLocaleString()}</b></div>
+            <div><span>Delivery Fee</span><b>${Number(order.delivery_fee) === 0 ? 'Free' : `QAR ${Number(order.delivery_fee).toLocaleString()}`}</b></div>
+            <div class="grand-total"><span>Total</span><strong>QAR ${Number(order.total).toLocaleString()}</strong></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('status-select').addEventListener('change', async (e) => {
+        await api(`/api/admin/orders/${order.id}`, {
+          method: 'PUT',
+          body: JSON.stringify({ status: e.target.value })
+        });
+      });
+    }
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      location.href = '/login.html';
+    });
+
+    loadOrder().catch((err) => {
+      document.getElementById('order-detail-content').innerHTML = `<div class="panel error-msg">${err.message}</div>`;
+    });
+  </script>
+</body>
+</html>

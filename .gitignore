@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.env
+.env.local
+*.log
+admin/uploads/products/*
+!admin/uploads/products/.gitkeep
